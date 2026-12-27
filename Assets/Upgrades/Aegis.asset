@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75ec671e4e9a1034ca32ac41c04a4317, type: 3}
+  m_Name: Aegis
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityDefinition
+  DisplayName: Aegis
+  Description: Block a hit. Recharge in 8s.
+  Icon: {fileID: 21300000, guid: 08d62c51abccfc942b9208917d55fdaa, type: 3}
+  Prefab: {fileID: 3556243894354313796, guid: 1ff67b35b48271940a3463f52454277c, type: 3}
+  MaxLevel: 4
+  Levels:
+  - Type: 0
+    Increases:
+    - Effect:
+        rid: 2951663773838475275
+    Properties: []
+  - Type: 0
+    Increases:
+    - Effect:
+        rid: 2951663773838475276
+    Properties: []
+  - Type: 1
+    Increases: []
+    Properties:
+    - Name: Refraction
+      Description: Store a third charge.
+      Effect:
+        Effect:
+          rid: 2951663773838475277
+    - Name: Quick Ward
+      Description: Recharge in 4s.
+      Effect:
+        Effect:
+          rid: 2951663773838475278
+  references:
+    version: 2
+    RefIds:
+    - rid: 2951663773838475275
+      type: {class: BarrierUpgradeEffect, ns: , asm: Assembly-CSharp}
+      data:
+        ExtraCharges: 0
+        FasterBySeconds: 2
+    - rid: 2951663773838475276
+      type: {class: BarrierUpgradeEffect, ns: , asm: Assembly-CSharp}
+      data:
+        ExtraCharges: 1
+        FasterBySeconds: 0
+    - rid: 2951663773838475277
+      type: {class: BarrierUpgradeEffect, ns: , asm: Assembly-CSharp}
+      data:
+        ExtraCharges: 1
+        FasterBySeconds: 0
+    - rid: 2951663773838475278
+      type: {class: BarrierUpgradeEffect, ns: , asm: Assembly-CSharp}
+      data:
+        ExtraCharges: 0
+        FasterBySeconds: 2

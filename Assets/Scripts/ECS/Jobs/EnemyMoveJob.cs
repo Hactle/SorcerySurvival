@@ -9,6 +9,7 @@ using Unity.Collections;
 public partial struct EnemyMoveJob : IJobEntity
 {
     public float DeltaTime;
+    public float Elapsed;
     public float3 PlayerPosition;
 
     [ReadOnly]
@@ -18,6 +19,8 @@ public partial struct EnemyMoveJob : IJobEntity
     public ComponentLookup<WorldPosition> PositionLookup;
 
     public void Execute(
+        Entity entity,
+        ref EnemyMotion motion,
         ref LocalTransform transform,
         in MoveSpeed moveSpeed,
         in SpatialHashCell cell,
@@ -72,13 +75,31 @@ public partial struct EnemyMoveJob : IJobEntity
                 ? toPlayer / math.sqrt(toPlayerLenSq)
                 : float3.zero;
 
-        float3 combined = direction + separation * separationStrenght.Value;
+        float3 movement = direction;
+        if (motion.Movement == EnemyMovement.Swoop)
+        {
+            float sway = math.sin(Elapsed * 4.5f + entity.Index * 2.4f);
+            movement += new float3(-direction.y, direction.x, 0) * sway * math.saturate(toPlayerLenSq / 9f);
+        }
+        else if (motion.Movement == EnemyMovement.KeepDistance)
+        {
+            float gap = math.sqrt(toPlayerLenSq) - motion.KeepDistance;
+            movement *= math.abs(gap) > 0.4f ? math.sign(gap) : 0f;
+        }
+
+        float speed = moveSpeed.Value;
+        if (motion.ChillLeft > 0)
+        {
+            speed *= motion.ChillSpeed;
+            motion.ChillLeft -= DeltaTime;
+        }
+        float3 combined = movement + separation * separationStrenght.Value;
         float combinedLenSq = math.lengthsq(combined);
 
         if (combinedLenSq > 0.0001f)
         {
             float3 finalDirection = combined / math.sqrt(combinedLenSq);
-            transform.Position += finalDirection * moveSpeed.Value * DeltaTime;
+            transform.Position += finalDirection * speed * DeltaTime;
         }         
 
         #region Animation

@@ -15,6 +15,10 @@ MonoBehaviour:
   Abilities:
   - {fileID: 11400000, guid: 774583b199c2e824e8e1681ed0f9f701, type: 2}
   - {fileID: 11400000, guid: 3ac7d60eea3f0c4478cb82d920d405db, type: 2}
+  - {fileID: 11400000, guid: 23dc8eecbd1002d4db324dcea6ef4c03, type: 2}
+  - {fileID: 11400000, guid: 68e09b32d32f22447b7dd3df7d6bd897, type: 2}
+  - {fileID: 11400000, guid: 2e54d6fb31fbbfc468217ec84aa7184c, type: 2}
+  - {fileID: 11400000, guid: 41aacd5f35fe26441b77a9e8cea28e8e, type: 2}
   MoveSpeed: 0.5
   Health: 20
   DamagePercent: 10

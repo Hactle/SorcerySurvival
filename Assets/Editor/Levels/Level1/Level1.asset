@@ -18,7 +18,11 @@ MonoBehaviour:
     Enemies:
     - EnemyPrefab: {fileID: 5853073692423098571, guid: 059cec7eb79e43343a7f8cc6e5a26cf9, type: 3}
       SpawnRate: 0.7
+    - EnemyPrefab: {fileID: 3615777405382613303, guid: 8d59eff1c07073b46a9fed9bb4e40f99, type: 3}
+      SpawnRate: 0.35
   - Duration: 10
     Enemies:
     - EnemyPrefab: {fileID: 3845296545105040908, guid: 076faf5046ce64845a9f1e4b0b86e178, type: 3}
       SpawnRate: 1
+    - EnemyPrefab: {fileID: 3615777405382613303, guid: 8d59eff1c07073b46a9fed9bb4e40f99, type: 3}
+      SpawnRate: 0.6

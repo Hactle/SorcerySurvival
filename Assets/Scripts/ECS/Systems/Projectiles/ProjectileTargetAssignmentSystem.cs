@@ -80,7 +80,7 @@ partial struct ProjectileTargetAssignmentSystem : ISystem
 
         for (int i = 0; i < enemyProjectiles.Length; i++)
         {
-            float3 direction = math.normalize(playerPosition - SystemAPI.GetComponent<LocalTransform>(enemyProjectiles[i]).Position);
+            float3 direction = math.normalizesafe(playerPosition - SystemAPI.GetComponent<LocalTransform>(enemyProjectiles[i]).Position);
 
             ecb.AddComponent(enemyProjectiles[i], new TargetDirection
             {

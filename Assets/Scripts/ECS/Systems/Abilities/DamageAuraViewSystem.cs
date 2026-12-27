@@ -22,7 +22,7 @@ public partial struct DamageAuraViewSystem : ISystem
 
         foreach (var (radius, entityOwner) in SystemAPI.Query<
             RefRO<DamageRadius>,
-            RefRO<AbilityOwner>>())
+            RefRO<AbilityOwner>>().WithAll<DamageTick>())
         {
             var ownerEntity = entityOwner.ValueRO.Owner;
 

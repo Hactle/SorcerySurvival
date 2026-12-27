@@ -11,6 +11,7 @@ public partial struct EnemyMoveSystem : ISystem
     public void OnCreate(ref SystemState state)
     {
         state.RequireForUpdate<GameState>();
+        state.RequireForUpdate<GameplayTime>();
     }
 
     [BurstCompile]
@@ -30,6 +31,7 @@ public partial struct EnemyMoveSystem : ISystem
         var job = new EnemyMoveJob
         {
             DeltaTime = SystemAPI.Time.DeltaTime,
+            Elapsed = SystemAPI.GetSingleton<GameplayTime>().Value,
             PlayerPosition = playerPosition,
             HashMap = hashMap,
             PositionLookup = lookUp,

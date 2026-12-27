@@ -7,8 +7,8 @@ public static class UpgradeDebug
     [MenuItem("Tools/Upgrades/Grant 1000 XP")]
     private static void GrantLevelTest() => GrantExperience(1000);
 
-    [MenuItem("Tools/Upgrades/Grant 35000 XP")]
-    private static void GrantLimitTest() => GrantExperience(35000);
+    [MenuItem("Tools/Upgrades/Grant 110000 XP")]
+    private static void GrantLimitTest() => GrantExperience(110000);
 
     private static void GrantExperience(int amount)
     {
@@ -21,7 +21,7 @@ public static class UpgradeDebug
     }
 
     [MenuItem("Tools/Upgrades/Grant 1000 XP", true)]
-    [MenuItem("Tools/Upgrades/Grant 35000 XP", true)]
+    [MenuItem("Tools/Upgrades/Grant 110000 XP", true)]
     private static bool CanGrant() =>
         Application.isPlaying && World.DefaultGameObjectInjectionWorld?.IsCreated == true;
 

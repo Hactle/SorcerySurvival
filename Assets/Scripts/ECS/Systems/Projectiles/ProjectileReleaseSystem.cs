@@ -1,4 +1,5 @@
 using Unity.Entities;
+using Unity.Mathematics;
 using Unity.Transforms;
 
 [UpdateInGroup(typeof(AbilityExecuteGroup))]
@@ -7,6 +8,8 @@ partial struct ProjectileReleaseSystem : ISystem
     public void OnCreate(ref SystemState state)
     {
         state.RequireForUpdate<GameState>();
+        state.RequireForUpdate<PlayerTag>();
+        state.RequireForUpdate<ProjectileReleaseTag>();
     }
 
     public void OnUpdate(ref SystemState state)
@@ -22,6 +25,9 @@ partial struct ProjectileReleaseSystem : ISystem
 
         var amplification = SystemAPI.GetComponentLookup<DamageAmplification>(true);
         var modifiers = SystemAPI.GetComponentLookup<ProjectileBonuses>(true);
+        var ranged = SystemAPI.GetComponentLookup<RangedAttack>(true);
+        var player = SystemAPI.GetSingletonEntity<PlayerTag>();
+        var playerPosition = SystemAPI.GetComponent<LocalTransform>(player).Position;
         foreach (var (
             projectilePrefab,
             damage,
@@ -34,6 +40,9 @@ partial struct ProjectileReleaseSystem : ISystem
             var owner = entityOwner.ValueRO.Owner;
             var prefab = projectilePrefab.ValueRO.Prefab;
             var transform = SystemAPI.GetComponent<LocalTransform>(owner);
+            if (ranged.TryGetComponent(ability, out var attack) &&
+                math.distancesq(transform.Position, playerPosition) > attack.Range * attack.Range)
+                continue;
             transform.Scale = 0.4f;
             var side = SystemAPI.GetComponent<EntitySide>(owner);
             var hit = new Damage { Value = damage.ValueRO.Value * DamageAmplification.Multiplier(amplification, owner) };

@@ -470,6 +470,7 @@ MonoBehaviour:
   _gameOverPanel: {fileID: 849144645}
   _pausePanel: {fileID: 2046938503}
   _winPanel: {fileID: 327947757}
+  _levelUpPrefab: {fileID: 5113033736553801741, guid: f825aa57f75005441b53d13206d9e76f, type: 3}
 --- !u!1 &107420692
 GameObject:
   m_ObjectHideFlags: 0

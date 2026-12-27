@@ -2,6 +2,7 @@ using Unity.Collections;
 using Unity.Entities;
 
 [UpdateInGroup(typeof(GamePlaySystemGroup))]
+[UpdateAfter(typeof(DamagePipelineGroup))]
 partial struct PlayerDeathSystem : ISystem
 {
     public void OnCreate(ref SystemState state)

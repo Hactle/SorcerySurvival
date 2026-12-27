@@ -22,8 +22,6 @@ partial struct LevelUpSystem : ISystem
         {
             playerLevel.CurrentLevel++;
 
-            UnityEngine.Debug.Log("New level");
-
             Entity eventEntity = ecb.CreateEntity();
 
             ecb.AddComponent<EventTag>(eventEntity);
@@ -33,6 +31,7 @@ partial struct LevelUpSystem : ISystem
             });
         }
         ecb.Playback(state.EntityManager);
+        ecb.Dispose();
     }
 
     public void OnDestroy(ref SystemState state)

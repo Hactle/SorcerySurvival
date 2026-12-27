@@ -15,6 +15,7 @@ class MagicBulletAuthoringBaker : Baker<MagicBulletAuthoring>
         Entity entity = GetEntity(TransformUsageFlags.Dynamic);
 
         AddComponent<ProjectileReleaseTag>(entity);
+        AddComponent<ProjectileBonuses>(entity);
 
         AddComponent(entity, new Damage
         {

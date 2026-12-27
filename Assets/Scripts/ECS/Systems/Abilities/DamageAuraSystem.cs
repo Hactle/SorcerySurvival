@@ -17,6 +17,7 @@ partial struct DamageAuraSystem : ISystem
         float dt = SystemAPI.Time.DeltaTime;
 
         var map = SystemAPI.GetSingleton<SpatialHashMapSingleton>().Map;
+        var amplification = SystemAPI.GetComponentLookup<DamageAmplification>(true);
         var ecb = new EntityCommandBuffer(Allocator.Temp);
 
         var transformLookup = SystemAPI.GetComponentLookup<LocalTransform>(true);
@@ -51,6 +52,7 @@ partial struct DamageAuraSystem : ISystem
 
             float3 ownerPosition = transformLookup[ownerEntity].Position;
             Sides ownerSide = sideLookup[ownerEntity].Value;
+            float hitDamage = damage.ValueRO.Value * DamageAmplification.Multiplier(amplification, ownerEntity);
             float radiusSq = radius.ValueRO.Value * radius.ValueRO.Value;
 
             int2 centerCell = new int2(
@@ -80,7 +82,7 @@ partial struct DamageAuraSystem : ISystem
 
                         if (distSq < radiusSq)
                         {
-                            ecb.AppendToBuffer(target, new DamageEvent { Value = damage.ValueRO.Value });
+                            ecb.AppendToBuffer(target, new DamageEvent { Value = hitDamage });
                         }
                     } while (map.TryGetNextValue(out target, ref it));
                 }

@@ -11,6 +11,9 @@ partial struct TogglePauseSystem : ISystem
 
     public void OnUpdate(ref SystemState state)
     {
+        foreach (var change in SystemAPI.Query<RefRO<GameStateChangedEvent>>())
+            if (change.ValueRO.PreviousState == GameStateType.LevelUp) return;
+
         RefRW<GameState> gameState = SystemAPI.GetSingletonRW<GameState>();
 
         var ecb = new EntityCommandBuffer(Unity.Collections.Allocator.Temp);

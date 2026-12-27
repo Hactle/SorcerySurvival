@@ -5,7 +5,8 @@ public enum GameStateType : byte
     Playing,
     GameOver,
     Win,
-    Paused
+    Paused,
+    LevelUp
 }
 
 public struct GameState : IComponentData

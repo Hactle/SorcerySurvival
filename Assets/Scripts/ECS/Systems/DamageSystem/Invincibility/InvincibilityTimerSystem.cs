@@ -1,6 +1,6 @@
 using Unity.Entities;
 
-[UpdateInGroup(typeof(SimulationSystemGroup))]
+[UpdateInGroup(typeof(GamePlaySystemGroup))]
 partial struct InvincibilityTimerSystem : ISystem
 {
     public void OnCreate(ref SystemState state)

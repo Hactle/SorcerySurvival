@@ -20,36 +20,35 @@ partial struct ProjectileReleaseSystem : ISystem
 
         if (!hasEnemies) return;
 
+        var amplification = SystemAPI.GetComponentLookup<DamageAmplification>(true);
+        var modifiers = SystemAPI.GetComponentLookup<ProjectileBonuses>(true);
         foreach (var (
             projectilePrefab,
             damage,
-            entityOwner) in SystemAPI.Query<
+            entityOwner,
+            ability) in SystemAPI.Query<
                 RefRO<AbilityProjectilePrefab>,
                 RefRO<Damage>,
-                RefRO<AbilityOwner>>().WithAll<ProjectileReleaseTag, AbilityReadyTag>())
+                RefRO<AbilityOwner>>().WithAll<ProjectileReleaseTag, AbilityReadyTag>().WithEntityAccess())
         {
-            var projectileInstance = ecb.Instantiate(projectilePrefab.ValueRO.Prefab);
+            var owner = entityOwner.ValueRO.Owner;
+            var prefab = projectilePrefab.ValueRO.Prefab;
+            var transform = SystemAPI.GetComponent<LocalTransform>(owner);
+            transform.Scale = 0.4f;
+            var side = SystemAPI.GetComponent<EntitySide>(owner);
+            var hit = new Damage { Value = damage.ValueRO.Value * DamageAmplification.Multiplier(amplification, owner) };
+            modifiers.TryGetComponent(ability, out var bonus);
+            var pierce = SystemAPI.GetComponent<Pierce>(prefab);
+            pierce.Value += bonus.ExtraPierce;
 
-            var ownerTransform = SystemAPI.GetComponent<LocalTransform>(entityOwner.ValueRO.Owner);
-
-            var ownerSide = SystemAPI.GetComponent<EntitySide>(entityOwner.ValueRO.Owner);
-
-            ecb.AddComponent(projectileInstance, new EntitySide
+            for (int i = 0; i <= bonus.ExtraProjectiles; i++)
             {
-                Value = ownerSide.Value
-            });
-
-            ecb.SetComponent(projectileInstance, new LocalTransform
-            {
-                Position = ownerTransform.Position,
-                Rotation = ownerTransform.Rotation,
-                Scale = 0.4f
-            });
-
-            ecb.SetComponent(projectileInstance, new Damage
-            {
-                Value = damage.ValueRO.Value
-            });
+                var projectile = ecb.Instantiate(prefab);
+                ecb.AddComponent(projectile, side);
+                ecb.SetComponent(projectile, transform);
+                ecb.SetComponent(projectile, hit);
+                ecb.SetComponent(projectile, pierce);
+            }
         }
         ecb.Playback(state.EntityManager);
     }

@@ -58,7 +58,7 @@ partial struct ProjectileTargetAssignmentSystem : ISystem
 
         int enemyCount = enemies.Length;
 
-        for (int i = 0; i < playerProjectiles.Length; i++)
+        for (int i = 0; i < playerProjectiles.Length && enemyCount > 0; i++)
         {
             int targetIndex;
 
@@ -70,7 +70,7 @@ partial struct ProjectileTargetAssignmentSystem : ISystem
             var targetEnemy = enemies[targetIndex].Entity;
             var targetTransform = SystemAPI.GetComponent<LocalTransform>(targetEnemy);
 
-            float3 direction = math.normalize(targetTransform.Position - playerPosition);
+            float3 direction = math.normalizesafe(targetTransform.Position - playerPosition);
 
             ecb.AddComponent(playerProjectiles[i], new TargetDirection
             {

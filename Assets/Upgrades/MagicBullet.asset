@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75ec671e4e9a1034ca32ac41c04a4317, type: 3}
+  m_Name: MagicBullet
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityDefinition
+  DisplayName: Magic Bullet
+  Description: Fire a bullet at the nearest enemy.
+  Icon: {fileID: -8558231677218921464, guid: 941104bccebf70e4b82deeec3c56699c, type: 3}
+  Prefab: {fileID: 3311698457534291679, guid: 41ef22cfa5505db44b23d180264625bd, type: 3}
+  MaxLevel: 7
+  Levels:
+  - Type: 0
+    Increases:
+    - Effect:
+        rid: 2951663768564662272
+    Properties: []
+  - Type: 1
+    Increases: []
+    Properties:
+    - Name: Piercing
+      Description: Each bullet can hit one more enemy.
+      Effect:
+        Effect:
+          rid: 2951663768564662273
+    - Name: Extra Shot
+      Description: Fire one extra bullet per volley.
+      Effect:
+        Effect:
+          rid: 2951663768564662274
+  - Type: 0
+    Increases:
+    - Effect:
+        rid: 2951663768564662275
+    Properties: []
+  - Type: 0
+    Increases:
+    - Effect:
+        rid: 2951663768564662276
+    Properties: []
+  - Type: 1
+    Increases: []
+    Properties:
+    - Name: Piercing
+      Description: Each bullet can hit two more enemies.
+      Effect:
+        Effect:
+          rid: 2951663768564662277
+    - Name: Extra Shot
+      Description: Fire one extra bullet per volley.
+      Effect:
+        Effect:
+          rid: 2951663768564662278
+  - Type: 0
+    Increases:
+    - Effect:
+        rid: 2951663768564662279
+    Properties: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2951663768564662272
+      type: {class: IncreaseDamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Amount: 15
+    - rid: 2951663768564662273
+      type: {class: AddPierceEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Count: 1
+    - rid: 2951663768564662274
+      type: {class: AddProjectileEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Count: 1
+    - rid: 2951663768564662275
+      type: {class: ReduceCooldownEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Seconds: 0.1
+    - rid: 2951663768564662276
+      type: {class: IncreaseDamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Amount: 20
+    - rid: 2951663768564662277
+      type: {class: AddPierceEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Count: 2
+    - rid: 2951663768564662278
+      type: {class: AddProjectileEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Count: 1
+    - rid: 2951663768564662279
+      type: {class: IncreaseDamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Amount: 25

@@ -21,7 +21,7 @@ partial struct GameStateSystem : ISystem
             GameStateType previous = gameState.ValueRO.CurrentState;
             GameStateType next = request.ValueRO.NewState;
 
-            if (previous == next)
+            if (previous == next || (previous == GameStateType.LevelUp && next == GameStateType.Playing))
                 continue;
 
             gameState.ValueRW.CurrentState = next;

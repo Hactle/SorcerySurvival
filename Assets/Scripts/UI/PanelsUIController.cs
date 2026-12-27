@@ -7,6 +7,8 @@ public class PanelsUIController : MonoBehaviour
     [SerializeField] private GameObject _gameOverPanel;
     [SerializeField] private GameObject _pausePanel;
     [SerializeField] private GameObject _winPanel;
+    [SerializeField] private LevelUpView _levelUpPrefab;
+    public LevelUpView LevelUp { get; private set; }
 
     private void Awake()
     {
@@ -15,6 +17,16 @@ public class PanelsUIController : MonoBehaviour
         _gameOverPanel.SetActive(false);
         _pausePanel.SetActive(false);
         _winPanel.SetActive(false);
+        if (_levelUpPrefab != null)
+        {
+            LevelUp = Instantiate(_levelUpPrefab, _pausePanel.transform.parent);
+            LevelUp.gameObject.SetActive(false);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
     }
 
     public void ShowGameOver()

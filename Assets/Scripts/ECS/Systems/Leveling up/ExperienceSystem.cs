@@ -1,5 +1,4 @@
 using Unity.Entities;
-using Unity.Mathematics;
 
 [UpdateInGroup(typeof(EventRequestGroup))]
 partial struct ExperienceSystem : ISystem
@@ -20,11 +19,10 @@ partial struct ExperienceSystem : ISystem
 
         foreach (var (experienceGain, entity) in SystemAPI.Query<RefRO<ExperienceGainRequest>>().WithEntityAccess())
         {
-            playerExperience.CurrentValue = math.min(playerExperience.CurrentValue + experienceGain.ValueRO.Value, playerExperience.MaxValue);
-
-            if (playerExperience.CurrentValue >= playerExperience.MaxValue)
+            long total = (long)playerExperience.CurrentValue + experienceGain.ValueRO.Value;
+            while (total >= playerExperience.MaxValue)
             {
-                playerExperience.CurrentValue = 0;
+                total -= playerExperience.MaxValue;
                 playerExperience.MaxValue += 100;
 
                 Entity eventEntity = ecb.CreateEntity();
@@ -32,8 +30,10 @@ partial struct ExperienceSystem : ISystem
                 ecb.AddComponent<EventTag>(eventEntity);
                 ecb.AddComponent<LevelUpRequest>(eventEntity);
             }
+            playerExperience.CurrentValue = (int)total;
         }
         ecb.Playback(state.EntityManager);
+        ecb.Dispose();
     }
 
     public void OnDestroy(ref SystemState state)

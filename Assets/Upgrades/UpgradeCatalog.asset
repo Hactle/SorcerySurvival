@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5f9557785d2e4343a1d5d3dbf3fbee5, type: 3}
+  m_Name: UpgradeCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeCatalog
+  Abilities:
+  - {fileID: 11400000, guid: 774583b199c2e824e8e1681ed0f9f701, type: 2}
+  - {fileID: 11400000, guid: 3ac7d60eea3f0c4478cb82d920d405db, type: 2}
+  MoveSpeed: 0.5
+  Health: 20
+  DamagePercent: 10
+  SpeedIcon: {fileID: 2014957931977646450, guid: 941104bccebf70e4b82deeec3c56699c, type: 3}
+  HealthIcon: {fileID: 5848091016066605445, guid: 941104bccebf70e4b82deeec3c56699c, type: 3}
+  DamageIcon: {fileID: -6275630989673790513, guid: 941104bccebf70e4b82deeec3c56699c, type: 3}

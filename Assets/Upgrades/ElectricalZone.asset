@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75ec671e4e9a1034ca32ac41c04a4317, type: 3}
+  m_Name: ElectricalZone
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityDefinition
+  DisplayName: Electrical Zone
+  Description: Shock enemies around you.
+  Icon: {fileID: -5373843855946165335, guid: 941104bccebf70e4b82deeec3c56699c, type: 3}
+  Prefab: {fileID: 1232487813139996442, guid: 277c66b437b9b284094e3a834d304b1b, type: 3}
+  MaxLevel: 4
+  Levels:
+  - Type: 0
+    Increases:
+    - Effect:
+        rid: 2951663768564662280
+    Properties: []
+  - Type: 0
+    Increases:
+    - Effect:
+        rid: 2951663768564662281
+    Properties: []
+  - Type: 0
+    Increases:
+    - Effect:
+        rid: 2951663768564662282
+    Properties: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2951663768564662280
+      type: {class: IncreaseRadiusEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Amount: 1.5
+    - rid: 2951663768564662281
+      type: {class: IncreaseDamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Amount: 5
+    - rid: 2951663768564662282
+      type: {class: IncreaseRadiusEffect, ns: , asm: Assembly-CSharp}
+      data:
+        Amount: 2

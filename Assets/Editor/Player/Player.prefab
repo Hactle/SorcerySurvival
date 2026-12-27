@@ -52,6 +52,7 @@ MonoBehaviour:
   _invincibilityTime: 1
   _startingAbilityPrefab: {fileID: 1232487813139996442, guid: 277c66b437b9b284094e3a834d304b1b, type: 3}
   _experiencePool: 100
+  _upgradeCatalog: {fileID: 11400000, guid: f284b8f4c55e3ce4584e3d31866f7c66, type: 2}
 --- !u!23 &6472867003074596267
 MeshRenderer:
   m_ObjectHideFlags: 0

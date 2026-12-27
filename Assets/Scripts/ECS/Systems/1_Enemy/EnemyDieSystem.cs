@@ -1,6 +1,9 @@
 using Unity.Entities;
 using Unity.Collections;
 
+[UpdateInGroup(typeof(GamePlaySystemGroup))]
+[UpdateAfter(typeof(DeathEventApplySystem))]
+[UpdateAfter(typeof(AbilityPipelineGroup))]
 partial struct EnemyDieSystem : ISystem
 {
     public void OnCreate(ref SystemState state)

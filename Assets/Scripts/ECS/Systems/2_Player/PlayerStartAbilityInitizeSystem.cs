@@ -12,21 +12,23 @@ public partial struct PlayerAbilityInitializationSystem : ISystem
                           .WithNone<PlayerInitializedTag>()
                           .WithEntityAccess())
         {
-            var abilityInstance = ecb.Instantiate(abilityRef.ValueRO.Prefab);
-
-            ecb.AddComponent(abilityInstance, new AbilityOwner
-            {
-                Owner = entity
-            });
-
-            ecb.AddComponent(abilityInstance, new EntitySide
-            {
-                Value = Sides.Player
-            });
-
+            if (abilityRef.ValueRO.Prefab != Entity.Null)
+                GrantAbility(ecb, entity, abilityRef.ValueRO.Prefab);
             ecb.AddComponent<PlayerInitializedTag>(entity);
         }
 
         ecb.Playback(state.EntityManager);
+    }
+
+    public static void GrantAbility(EntityCommandBuffer ecb, Entity player, Entity prefab)
+    {
+        var instance = ecb.Instantiate(prefab);
+        ecb.AddComponent(instance, new AbilityOwner { Owner = player });
+        ecb.AddComponent(instance, new EntitySide { Value = Sides.Player });
+        ecb.AddBuffer<ChosenProperty>(instance);
+        ecb.AppendToBuffer(player, new OwnedAbility
+        {
+            Prefab = prefab, Instance = instance, Level = 1
+        });
     }
 }

@@ -2,6 +2,8 @@ using Unity.Burst;
 using Unity.Entities;
 using Unity.Collections;
 
+[UpdateInGroup(typeof(GamePlaySystemGroup))]
+[UpdateAfter(typeof(DamagePipelineGroup))]
 partial struct DeathEventApplySystem : ISystem
 {
     [BurstCompile]

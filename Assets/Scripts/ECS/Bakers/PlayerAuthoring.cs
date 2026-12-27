@@ -9,6 +9,7 @@ public class PlayerAuthoring : MonoBehaviour
     [SerializeField] private float _invincibilityTime;
 
     [SerializeField] private GameObject _startingAbilityPrefab;
+    [SerializeField] private UpgradeCatalog _upgradeCatalog;
 
     [SerializeField] private int _experiencePool = 100;
 
@@ -21,6 +22,28 @@ public class PlayerAuthoring : MonoBehaviour
             var abilityPrefabEntity = GetEntity(authoring._startingAbilityPrefab, TransformUsageFlags.None);
 
             AddComponent<PlayerTag>(entity);
+            AddComponent<PlayerStatRanks>(entity);
+            AddComponent<DamageAmplification>(entity);
+            AddBuffer<PendingUpgrade>(entity);
+            AddBuffer<OwnedAbility>(entity);
+            AddComponent(entity, new UpgradeSettings { Catalog = authoring._upgradeCatalog });
+            var available = AddBuffer<AvailableAbility>(entity);
+            if (authoring._upgradeCatalog != null)
+            {
+                DependsOn(authoring._upgradeCatalog);
+                var seen = new System.Collections.Generic.HashSet<GameObject>();
+                foreach (var definition in authoring._upgradeCatalog.Abilities)
+                {
+                    if (definition == null) continue;
+                    DependsOn(definition);
+                    if (definition.Prefab == null || !seen.Add(definition.Prefab)) continue;
+                    available.Add(new AvailableAbility
+                    {
+                        Definition = definition,
+                        Prefab = GetEntity(definition.Prefab, TransformUsageFlags.Dynamic)
+                    });
+                }
+            }
 
             AddComponent(entity, new EntitySide
             {
@@ -76,7 +99,7 @@ public class PlayerAuthoring : MonoBehaviour
 
             AddComponent(entity, new ExperiencePool
             {
-                MaxValue = authoring._experiencePool,
+                MaxValue = Mathf.Max(1, authoring._experiencePool),
                 CurrentValue = 0
             });
 

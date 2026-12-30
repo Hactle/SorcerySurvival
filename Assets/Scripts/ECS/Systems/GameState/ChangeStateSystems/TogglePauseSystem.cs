@@ -1,6 +1,7 @@
 using Unity.Entities;
 
 [UpdateInGroup(typeof(EventResponseGroup))]
+[UpdateBefore(typeof(PauseGameSystem))]
 partial struct TogglePauseSystem : ISystem
 {
     public void OnCreate(ref SystemState state)
@@ -16,11 +17,9 @@ partial struct TogglePauseSystem : ISystem
 
         RefRW<GameState> gameState = SystemAPI.GetSingletonRW<GameState>();
 
-        var ecb = new EntityCommandBuffer(Unity.Collections.Allocator.Temp);
-
         GameStateType previous = gameState.ValueRO.CurrentState;
 
-        GameStateType next = previous;
+        GameStateType next;
 
         switch (previous)
         {
@@ -36,7 +35,8 @@ partial struct TogglePauseSystem : ISystem
         }
 
         gameState.ValueRW.CurrentState = next;
-        
+
+        using var ecb = new EntityCommandBuffer(Unity.Collections.Allocator.Temp);
         Entity eventEntity = ecb.CreateEntity();
 
         ecb.AddComponent<EventTag>(eventEntity);
@@ -48,10 +48,5 @@ partial struct TogglePauseSystem : ISystem
         });
 
         ecb.Playback(state.EntityManager);
-        ecb.Dispose();
-    }
-    public void OnDestroy(ref SystemState state)
-    {
-        
     }
 }
